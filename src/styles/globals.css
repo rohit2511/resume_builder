@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050510;
+  --bg-secondary: #0a0a1f;
+  --bg-card: #0d0d2b;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #7b2fff;
+  --neon-green: #00ff88;
+  --text-primary: #e8eaf6;
+  --text-secondary: #9e9eb8;
+  --border-glow: rgba(0, 245, 255, 0.2);
+  --theme-overlay-1: rgba(0, 245, 255, 0.16);
+  --theme-overlay-2: rgba(123, 47, 255, 0.16);
+  --theme-overlay-3: rgba(0, 255, 136, 0.08);
+  --theme-card-tint: rgba(13, 13, 43, 0.7);
+  --theme-border: rgba(0, 245, 255, 0.18);
+  --theme-shadow: 0 0 25px rgba(0, 245, 255, 0.25);
+  --theme-accent-gradient: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-green));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  background: radial-gradient(circle at top, #12122b, #050510 55%, #000000 100%);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.theme-shell {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 12%, var(--theme-overlay-1), transparent 46%),
+    radial-gradient(circle at 85% 10%, var(--theme-overlay-2), transparent 42%),
+    radial-gradient(circle at 50% 90%, var(--theme-overlay-3), transparent 52%),
+    linear-gradient(180deg, var(--bg-secondary), var(--bg-primary) 32%, #020207 100%);
+  transition: background 350ms ease, color 250ms ease;
+}
+
+.theme-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 30% 20%, var(--theme-overlay-1) 0, transparent 32%),
+    radial-gradient(circle at 70% 40%, var(--theme-overlay-2) 0, transparent 34%),
+    radial-gradient(circle at 50% 85%, var(--theme-overlay-3) 0, transparent 38%);
+  opacity: 0.75;
+  z-index: 0;
+}
+
+[data-theme="command"] {
+  --bg-primary: #050510;
+  --bg-secondary: #0a0a1f;
+  --bg-card: #0d0d2b;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #7b2fff;
+  --neon-green: #00ff88;
+  --theme-overlay-1: rgba(0, 245, 255, 0.18);
+  --theme-overlay-2: rgba(123, 47, 255, 0.18);
+  --theme-overlay-3: rgba(0, 255, 136, 0.1);
+  --theme-card-tint: rgba(13, 13, 43, 0.72);
+  --theme-border: rgba(0, 245, 255, 0.22);
+  --theme-shadow: 0 0 28px rgba(0, 245, 255, 0.25);
+}
+
+[data-theme="studio"] {
+  --bg-primary: #07040f;
+  --bg-secondary: #120a24;
+  --bg-card: #1a1133;
+  --neon-cyan: #74e6ff;
+  --neon-purple: #b15dff;
+  --neon-green: #6afdc0;
+  --text-primary: #f3ecff;
+  --text-secondary: #beb1d9;
+  --theme-overlay-1: rgba(177, 93, 255, 0.2);
+  --theme-overlay-2: rgba(116, 230, 255, 0.14);
+  --theme-overlay-3: rgba(106, 253, 192, 0.1);
+  --theme-card-tint: rgba(26, 17, 51, 0.72);
+  --theme-border: rgba(177, 93, 255, 0.3);
+  --theme-shadow: 0 0 34px rgba(177, 93, 255, 0.28);
+}
+
+[data-theme="data"] {
+  --bg-primary: #041013;
+  --bg-secondary: #061a1c;
+  --bg-card: #0b2428;
+  --neon-cyan: #00ffc8;
+  --neon-purple: #2ea8ff;
+  --neon-green: #52ff7f;
+  --text-primary: #e4fffb;
+  --text-secondary: #95d9cf;
+  --theme-overlay-1: rgba(0, 255, 200, 0.16);
+  --theme-overlay-2: rgba(46, 168, 255, 0.12);
+  --theme-overlay-3: rgba(82, 255, 127, 0.12);
+  --theme-card-tint: rgba(11, 36, 40, 0.76);
+  --theme-border: rgba(0, 255, 200, 0.28);
+  --theme-shadow: 0 0 30px rgba(0, 255, 200, 0.24);
+}
+
+/* Scanline overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 100% 2px;
+  opacity: 0.25;
+  mix-blend-mode: soft-light;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.font-display {
+  font-family: "Orbitron", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-accent {
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.glass-card {
+  background: var(--theme-card-tint);
+  border-radius: 1.25rem;
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.75), var(--theme-shadow);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition: background 250ms ease, border-color 250ms ease, box-shadow 300ms ease;
+}
+
+.scan-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--neon-cyan) 25%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--neon-cyan) 18%, transparent);
+  pointer-events: none;
+}
+
+.neon-ring {
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.6), 0 0 32px rgba(123, 47, 255, 0.5);
+}
+
+.section {
+  scroll-margin-top: 96px;
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Custom cursor base (actual logic in CustomCursor component) */
+body {
+  cursor: none;
+}
+
+.hide-native-cursor {
+  cursor: none;
+}
+
+/* Starfield background utility */
+.starfield {
+  background-image:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--neon-purple) 20%, transparent) 0, transparent 55%),
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--neon-cyan) 20%, transparent) 0, transparent 55%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--neon-green) 14%, transparent) 0, transparent 60%);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 5, 16, 0.95);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00f5ff, #7b2fff);
+  border-radius: 999px;
+}
+
